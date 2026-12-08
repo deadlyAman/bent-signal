@@ -11,8 +11,8 @@
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 
-pub const REPO_URL: &str = "https://github.com/DeadlyGoonman/bent-signal/";
-pub const LATEST_URL: &str = "https://api.github.com/repos/DeadlyGoonman/bent-signal/releases/latest";
+pub const REPO_URL: &str = "https://github.com/deadlyAman/bent-signal/";
+pub const LATEST_URL: &str = "https://api.github.com/repos/deadlyAman/bent-signal/releases/latest";
 pub const DAY: u64 = 24 * 60 * 60;
 /// Longest patch-notes excerpt shown in the prompt.
 /// Shortest gap between two network attempts, successful or not.
@@ -263,7 +263,7 @@ mod tests {
 
     #[test]
     fn release_json_fields() {
-        let j = r#"{"tag_name":"v0.4.0","body":"- fix\r\n- new","html_url":"https://github.com/DeadlyGoonman/bent-signal/releases/tag/v0.4.0","draft":false,"prerelease":false,"x":1}"#;
+        let j = r#"{"tag_name":"v0.4.0","body":"- fix\r\n- new","html_url":"https://github.com/deadlyAman/bent-signal/releases/tag/v0.4.0","draft":false,"prerelease":false,"x":1}"#;
         let r = parse_release(j).unwrap();
         assert_eq!((r.tag.as_str(), r.body.as_str()), ("v0.4.0", "- fix\r\n- new"));
         assert!(r.url.ends_with("v0.4.0"));
@@ -362,7 +362,7 @@ mod tests {
         assert_eq!(safe_url(&rel("v1.0.0").url), rel("v1.0.0").url);
         let fallback = format!("{REPO_URL}releases/latest");
         assert_eq!(safe_url("https://evil.example/x"), fallback);
-        assert_eq!(safe_url("https://github.com/DeadlyGoonman/bent-signal-evil"), fallback);
+        assert_eq!(safe_url("https://github.com/deadlyAman/bent-signal-evil"), fallback);
         assert_eq!(safe_url(""), fallback);
     }
 }
